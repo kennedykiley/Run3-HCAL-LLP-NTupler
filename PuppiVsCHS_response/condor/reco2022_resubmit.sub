@@ -1,0 +1,16 @@
+# Resubmission of jobs 2 and 11 (their RAW files had no golden lumis) with replacement files.
+# Submit from the repo root:  condor_submit PuppiVsCHS_response/condor/reco2022.sub
+# Then merge:  python3 InspectPuppiVsCHS_response.py merge PuppiVsCHS_response/npz/reco2022D/*.npz --out PuppiVsCHS_response/npz/resp_2022D_rereco
+R             = PuppiVsCHS_response
+executable    = $(R)/condor/run_reco2022.sh
+arguments     = $(raw) $(tag)
+output        = $(R)/logs/reco2022D/job_$(tag).out
+error         = $(R)/logs/reco2022D/job_$(tag).err
+log           = $(R)/logs/reco2022D/condor.log
+x509userproxy = /afs/cern.ch/user/g/gkopp/x509up_u101898
+getenv        = False
+MY.WantOS     = "el9"
++JobFlavour   = "workday"
+request_cpus  = 2
+request_memory = 6000
+queue raw, tag from $(R)/lists/DisplacedJet_2022D_RAW_resubmit_tagged.txt

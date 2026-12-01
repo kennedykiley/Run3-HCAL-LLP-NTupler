@@ -1,0 +1,16 @@
+# 2022D data re-reconstructed from RAW exactly as in the ntupler (one job per RAW file).
+# Submit from the repo root:  condor_submit PuppiVsCHS_response/condor/reco2022.sub
+# Then merge:  python3 InspectPuppiVsCHS_response.py merge PuppiVsCHS_response/npz/reco2022D/*.npz --out PuppiVsCHS_response/npz/resp_2022D_rereco
+R             = PuppiVsCHS_response
+executable    = $(R)/condor/run_reco2022.sh
+arguments     = $(raw) $(Process)
+output        = $(R)/logs/reco2022D/job_$(Process).out
+error         = $(R)/logs/reco2022D/job_$(Process).err
+log           = $(R)/logs/reco2022D/condor.log
+x509userproxy = /afs/cern.ch/user/g/gkopp/x509up_u101898
+getenv        = False
+MY.WantOS     = "el9"
++JobFlavour   = "workday"
+request_cpus  = 2
+request_memory = 6000
+queue raw from $(R)/lists/DisplacedJet_2022D_RAW_20runs.txt
