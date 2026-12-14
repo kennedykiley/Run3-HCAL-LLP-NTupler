@@ -1,0 +1,19 @@
+# Submit from the repo root:  condor_submit PuppiVsCHS_response/condor/fill_data.sub
+# Watch with:                 condor_q   and   tail PuppiVsCHS_response/logs/condor_<name>.out
+R             = PuppiVsCHS_response
+executable    = $(R)/condor/run_fill.sh
+output        = $(R)/logs/condor_$(name).out
+error         = $(R)/logs/condor_$(name).err
+log           = $(R)/logs/condor_$(name).log
+x509userproxy = /afs/cern.ch/user/g/gkopp/x509up_u101898
+getenv        = False
+MY.WantOS     = "el9"
++JobFlavour   = "workday"
+request_cpus  = 1
+request_memory = 2000
+
+arguments = $(args)
+queue name, args from (
+  2023D_data_strided  $(R)/lists/DisplacedJet_2023D_40files.txt --isData --jecTag Summer23BPixPrompt23_RunD_V3_DATA --maxEv 8000 --maxEvPerFile 200 --out $(R)/npz/resp_2023D_data_strided
+  2022D_data          $(R)/lists/DisplacedJet_2022D_25files.txt --isData --jecTag Summer22_22Sep2023_RunCD_V3_DATA --maxEv 8000 --maxEvPerFile 320 --out $(R)/npz/resp_2022D_data
+)

@@ -12,9 +12,9 @@ pwd = os.getcwd()
 crab_filepath = os.path.join(pwd, "../python/crab_DisplacedHcalJetNTuplizer_DO-NOT-EDIT_cfg.py")
 
 # Edit me:
-#crab_output_dir = '/afs/cern.ch/work/g/gkopp/2022_LLP_analysis/CRAB_Workarea/NTuples_v8/'
+crab_output_dir = '/afs/cern.ch/work/g/gkopp/2022_LLP_analysis/CRAB_Workarea/NTuples_v8/'
 #crab_output_dir = '/afs/cern.ch/work/f/fsimpson/2022_LLP_analysis/CRAB_Workarea/NTuples_v8/'
-crab_output_dir = '/afs/cern.ch/work/k/kikenned/Run3-HCAL-LLP-NTupler/CRAB_Workarea/NTuples_v8/'
+#crab_output_dir = '/afs/cern.ch/work/k/kikenned/Run3-HCAL-LLP-NTupler/CRAB_Workarea/NTuples_v8/'
 
 #datasets = {}
 
@@ -61,7 +61,7 @@ def main():
         # if "Signal_RAW_" in tag: signal_central_tags.append(tag) # for low stat central samples
         if "CentralSignal_RAW_" in tag: signal_central_tags.append(tag) # for high stat central samples
 
-    for dataset_tag in signal_central_tags: #data_tags: # signal_central_tags, signal_tags, zmu_tags
+    for dataset_tag in data_tags: #data_tags: # signal_central_tags, signal_tags, zmu_tags
         i = 0
         used_campaigns = set() # for CentralSignal_: guards against two datasets mapping to the same label
         for dataset_name in datasets[dataset_tag]:
@@ -89,6 +89,7 @@ def main():
                     replacements["MYVAR_EXTRACONFIG"] += "\nconfig.Data.unitsPerJob       = 50000"
                     replacements["MYVAR_EXTRACONFIG"] += "\nconfig.JobType.numCores = 2"
                     replacements["MYVAR_EXTRACONFIG"] += "\nconfig.JobType.maxMemoryMB = 5000"
+                    replacements["MYVAR_EXTRACONFIG"] += "\nconfig.JobType.maxJobRuntimeMin = 2750"
             elif "CentralSignal_" in dataset_tag: # must come before the "Signal_" check, since "CentralSignal_" contains "Signal_"
                 # Central samples: several MC campaigns can be listed under one tag. Label each output by
                 # its campaign (e.g. Run3Summer23BPixDRPremix) taken from the dataset name, so the CRAB

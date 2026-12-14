@@ -47,11 +47,18 @@ psetname = 'DisplacedHcalJetNTuplizer.py'
 storageSite = 'T2_US_Wisconsin' # no write access to: 'T2_CH_CERN'
 
 # White list sites
-whiteList = ['T2_CH_CERN','T2_US_Caltech','T2_US_Florida', 'T2_US_MIT', 'T2_US_Nebraska', 'T2_US_Purdue', 'T2_US_UCSD', 'T2_US_Vanderbilt', 'T2_US_Wisconsin', 'T1_US_FNAL','T2_US_MIT','T1_FR_CCIN2P3']
-# ['T2_US_UCSD']
+# Run anywhere in this list, read input via AAA. With ignoreLocality=True the whitelist only picks
+# where jobs run; it cannot drop blocks (unlike whitelist + ignoreLocality=False).
+whiteList = ['T1_US_FNAL','T3_US_FNALLPC','T2_US_Caltech','T2_US_Florida','T2_US_MIT','T2_US_Wisconsin',
+             'T2_CH_CERN','T2_DE_DESY','T1_DE_KIT','T2_DE_RWTH','T1_IT_CNAF','T2_IT_Bari','T2_IT_Legnaro',
+             'T1_ES_PIC','T2_ES_CIEMAT','T2_BE_IIHE','T2_BE_UCL','T2_FR_GRIF','T2_FI_HIP','T2_EE_Estonia','T2_UK_London_IC']
+# whiteList = ['T2_CH_CERN','T2_US_Caltech','T2_US_Florida', 'T2_US_MIT', 'T2_US_Nebraska', 'T2_US_Purdue', 'T2_US_UCSD', 
+#              'T2_US_Vanderbilt', 'T2_US_Wisconsin', 'T1_US_FNAL','T2_US_MIT','T1_FR_CCIN2P3']
 
 # Black list sites
-blackList = ['T2_BE_UCL']
+blackList = []
+# blackList = ['T1_RU_JINR','T2_RU_JINR']
+# blackList = ['T2_BE_UCL']
 
 # -----------------------------------------------------------------------------------------------------------------------------
 # No modifications below this line are necessary
@@ -98,7 +105,7 @@ config.Data.splitting        = 'Automatic' #'LumiBased'
 #config.Data.splitting         = 'FileBased' #'EventAwareLumiBased' #'FileBased'
 #config.Data.unitsPerJob       = 400 #MYVAR_EVENTS_PER_FILE
 #config.Data.totalUnits       = 1
-config.Data.ignoreLocality   = False
+config.Data.ignoreLocality   = True
 config.Data.publication      = False
 config.Data.outputDatasetTag = "MYVAR_DATASET_TAG"
 
@@ -112,5 +119,10 @@ config.Site.storageSite = storageSite
 
 config.Site.whitelist = whiteList
 
-if not blackList:
+if blackList:
     config.Site.blacklist = blackList
+
+if whiteList and not config.Data.ignoreLocality:
+    raise RuntimeError("whiteList with ignoreLocality=False silently skips blocks without a disk copy at a whitelisted site")
+if config.Data.ignoreLocality and not whiteList:
+    raise RuntimeError("ignoreLocality=True needs a site whitelist, or jobs can go to any site")
